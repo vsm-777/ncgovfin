@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NC town and county finances</title>
+<meta name="description" content="Look up savings, spending, debt and audit dates for 653 North Carolina towns and counties, 2012 to 2025. An independent student project.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 15l6-3 6 3-6 3zM10 9l6-3 6 3-6 3z' fill='%23bad0ff'/%3E%3Cpath d='M2 15v3l6 3v-3zM10 9v7l6 3v-7z' fill='%234c7de8'/%3E%3Cpath d='M14 15v3l-6 3v-3zM22 9v7l-6 3v-7z' fill='%231c3da0'/%3E%3C/svg%3E">
+<meta property="og:title" content="NC town and county finances"><meta property="og:description" content="Look up savings, spending, debt and audit dates for 653 North Carolina towns and counties, 2012 to 2025. An independent student project."><meta property="og:type" content="website"><meta property="og:url" content="https://vsm-777.github.io/ncgovfin/">
+<meta name="robots" content="noindex">
+<!-- Fonts: Source Serif 4 and Hanken Grotesk (SIL OFL 1.1). Motion: GSAP 3.15.1 (gsap.com/standard-license), Lenis 1.3.30 (MIT). County shapes: US Census Bureau through us-atlas (ISC). -->
+<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head><body data-view="home">
+
+<main class="home">
+<section class="open">
+<nav class="nav" aria-label="Page"><a class="mark" href="#home"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15l6-3 6 3-6 3zM10 9l6-3 6 3-6 3z" fill="#bad0ff"/><path d="M2 15v3l6 3v-3zM10 9v7l6 3v-7z" fill="#4c7de8"/><path d="M14 15v3l-6 3v-3zM22 9v7l-6 3v-7z" fill="#1c3da0"/></svg>ncgovfin</a><span class="own">An independent student project, not a state website</span><a href="#what-this-is">What this is</a><a href="#state-list">The state’s list</a><a href="#how-it-was-checked">How it was checked</a><a href="#download">Download</a></nav>
+<h1>How much has your town put away?</h1>
+<div class="pitch"><p>Savings, spending, debt and audit dates for 653 North Carolina towns and counties, from 2012 to 2025.</p><div class="find" data-find="top"></div></div>
+<div class="relief"><canvas id="map" role="img" aria-label="Map of North Carolina’s 100 counties as blocks. Taller blocks had more savings. The slider below changes the year, and the search box above opens any county."></canvas><div class="tip num" id="tip"></div></div>
+<div class="years"><div><p id="mapsay" class="num"></p><p class="def">Savings here means available fund balance. Some of it may already be set aside.</p></div><div class="scrub"><button id="play" aria-label="Play the years"></button><input id="year" type="range" min="2012" max="2025" step="any" value="2025" aria-label="Year on the map"><output id="yr" for="year">2025</output></div></div>
+</section>
+
+<section class="what" id="what-this-is">
+<p>Every year, North Carolina’s towns and counties report their finances to the state. This site joins 56 of the state’s finance files, so one search shows you a place’s last fourteen years.</p>
+<div class="eg"><h2>What you’ll see for any place</h2><p>Here’s an example with Leland, a town in Brunswick County. Search for any town or county to get a page like this. You can also <a href="#leland">open Leland’s full page</a>. A few places have fewer years or nothing to compare with.</p></div>
+<div class="demo"><div class="steps" id="steps"></div><div class="stage"><h3 id="stagecap"></h3><div><figure id="fig0"><svg class="bars" role="img"></svg></figure><figure id="fig1" aria-hidden="true"><div id="demotracks"></div></figure></div></div></div>
+</section>
+
+<section class="list" id="state-list">
+<header><h2>Who is on the state’s list</h2><p>It’s called the Unit Assistance List: the local governments the state says need more help and closer monitoring. Being on it doesn’t by itself mean a place is in financial distress. A late audit or a problem with internal controls can be enough.</p></header>
+<div class="cols" id="cols"></div>
+<div class="keys"><span style="--c:var(--ink)" id="k1"></span><span style="--c:var(--blue)" id="k2"></span><span style="--c:var(--mid)">Everyone else on that list</span></div>
+<p id="who" aria-live="polite">Each square is one town or county. Point at one to follow it across the lists.</p>
+<details id="names" style="margin-top:22px"><summary>See the names</summary>
+<div class="pick" id="pick" role="group" aria-label="Which places to show"><button data-v="new" aria-pressed="true">Joined in 2026</button><button data-v="off" aria-pressed="false">Came off in 2026</button><button data-v="all4" aria-pressed="false">On all four lists</button><button data-v="any" aria-pressed="false">On any list</button><input id="narrow" type="text" placeholder="Filter by name" aria-label="Filter by name"></div>
+<p class="small" id="count" role="status"></p><div class="scroll"><table id="hist"></table></div></details>
+<p class="small" style="margin-top:22px">Towns and counties only. Each list also names 4 to 6 utility districts or authorities. “Joined” and “came off” compare the Sept 2026 list with the Oct 2025 one. The list based on 2022 audits hasn’t been found, so the step from 2022 to 2024 skips one. The state also updates the current list during the year.</p>
+</section>
+
+<section class="check" id="how-it-was-checked">
+<h2>Copied from the state, then spot-checked against the audits</h2>
+<div class="trio" id="trio"></div>
+<div class="fine">
+<div><h3>Where the numbers come from</h3><p>The finances were copied from the NC Department of State Treasurer’s <a href="https://www.nctreasurer.gov/divisions/state-and-local-government-finance/lgc/local-fiscal-management/afir">online viewer</a> on December 15 and 16, 2026. Most of them are what each town and county reported to the state. The tax rate comes from the Department of Revenue and debt from the Local Government Commission. Audit dates come from the state’s audit portal and archived copies of its website. The lists come from the <a href="https://www.nctreasurer.gov/divisions/state-and-local-government-finance/lgc/information-public/unit-assistance-list">state’s website</a> and the Wayback Machine.</p></div>
+<div><h3>Why an audit can show a different fund balance</h3><p>This site uses the state’s number. In 18 of the 100 records it differed from the audit report by more than 0.5%, and in the largest case by about 60%. All but one were traced in full to how the state counts. Most often it adds a county’s separate debt fund, which happened 10 times. If you need the audited figure, use the audit report.</p></div>
+</div>
+<details class="more"><summary>More on the checks and limits</summary><ul>
+<li>For 2012 to 2020, cash, fund balance, assessed value and percent collected were compared with the state’s printed memos, and fewer than 0.3% of entries were off. Spending matched only after allowing for a different definition in the memos. These checks show the numbers were copied correctly, not that the towns’ own reports were right.</li>
+<li>Many audits print a lower “available” line that also takes out money already set aside for next year, streets or projects. That line was the one picked before the check, and it matched the state’s number in only 21 of 100 records. The comparison above uses the state’s own definition instead.</li>
+<li>Not every place has a number for every year, and some 2025 reports weren’t in yet. A dash marks a gap.</li>
+<li>A few values look odd, such as a percentage in the thousands. They are shown as the state’s viewer has them, with a note under the chart where the cause is known.</li>
+<li>The state’s pages haven’t always agreed on late audits. In <a href="https://www.nctreasurer.gov/blog/2019/11/04/my-audit-late-what-happens-now">2019</a> it said it wouldn’t treat audits in by December 1 as late when it sent letters or asked for contract changes. In <a href="https://www.nctreasurer.gov/blog/2021/10/29/fy-2021-audit-report-due-date">2021</a> and <a href="https://www.nctreasurer.gov/blog/2023/10/26/myth-december-1">2023</a> it said anything after October 31 was. So this site shows each due date and how long after it an audit came in.</li>
+</ul></details>
+<div class="getit"><div><h3>Take the data with you</h3><p>Pick the places, years and numbers you want. This is version 0.1 and it isn’t released yet, so please don’t cite it. A citation and a permanent link will come with the release.</p></div><a class="line" href="#download">Choose what to download</a></div>
+</section>
+
+<section class="last"><h2>Look up your town</h2><div class="find" data-find="foot"></div>
+<footer><p>ncgovfin is an independent student project by Vivaan Mandha. It isn’t a state website, and the state hasn’t checked or approved it. Found a mistake? <a href="https://github.com/vsm-777/ncgovfin/issues" style="color:inherit">Report it on GitHub</a>. This is an early version (0.1). County shapes: US Census Bureau.</p><a class="line" href="#home">Back to the map</a></footer></section>
+</main>
+
+<main class="place">
+<div class="bar"><div class="nav"><a class="mark" href="#home" aria-label="ncgovfin, back to the start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15l6-3 6 3-6 3zM10 9l6-3 6 3-6 3z" fill="#bad0ff"/><path d="M2 15v3l6 3v-3zM10 9v7l6 3v-7z" fill="#4c7de8"/><path d="M14 15v3l-6 3v-3zM22 9v7l-6 3v-7z" fill="#1c3da0"/></svg>ncgovfin</a><a class="dl" href="#download">Download</a><div class="find" data-find="bar"></div></div></div>
+<section class="name"><div><h1 id="name" tabindex="-1" style="outline:0"></h1><p class="say num" id="say"></p><p class="small num" id="sub"></p><p class="small" style="margin-top:2px">From an independent student project, not a state website.</p></div><div><svg id="spot" viewBox="0 0 1000 386" role="img" hidden></svg></div></section>
+<section class="money"><div class="menu num" id="menu" role="group" aria-label="Choose what the chart shows"></div><div class="chart"><h3 id="ctitle"></h3><div><svg class="bars" id="chart" role="img"></svg></div><p class="small" id="cap" style="color:var(--body)"></p><p class="small" id="foot" style="margin-top:10px"></p></div></section>
+<section class="when"><h2>When its audits reached the state</h2><div class="half"><div id="audits"></div><div><p class="small">Towns and counties must send the state a yearly audit. Each line starts on June 30, when the budget year ends, and stops on the day the audit arrived.</p><p class="small">Audits were due Oct 31 through 2024 and Dec 31 from 2025 on. For 2020 the state moved the date to Jan 31, 2021 because of COVID. For 2025, places that needed a Single Audit (a federal grant check) could get until Feb 12, 2026, and which ones did isn’t public.</p><p class="small">“Not received” can also mean that no audit was required, since the state’s records after 2021 don’t always show that. This project has no dates before 2019.</p></div></div></section>
+<section class="when"><h2>The state’s Unit Assistance List</h2><div class="road" id="road"></div><p class="small" style="margin-top:26px">The state uses this list to decide which local governments need more help and closer monitoring. Being on it doesn’t by itself mean a place is in financial distress. A late audit or a problem with internal controls can be enough.</p></section>
+<section class="all"><h2>Every number</h2><div class="scroll" tabindex="0" role="region" aria-label="All years"><table id="years" class="nums"></table></div><div class="acts"><button class="line save" data-file="one" hidden>Download this place (.csv)</button><a class="line" href="#download">Download more places</a></div></section>
+<section class="last" style="padding-block:44px"><p>ncgovfin is an independent student project by Vivaan Mandha. It isn’t a state website, and the state hasn’t checked or approved it. Found a mistake? <a href="https://github.com/vsm-777/ncgovfin/issues" style="color:inherit">Report it on GitHub</a>. This is an early version (0.1). Check the audit report before you quote a number.</p></section>
+</main>
+<main class="get">
+<div class="bar"><div class="nav"><a class="mark" href="#home" aria-label="ncgovfin, back to the start"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15l6-3 6 3-6 3zM10 9l6-3 6 3-6 3z" fill="#bad0ff"/><path d="M2 15v3l6 3v-3zM10 9v7l6 3v-7z" fill="#4c7de8"/><path d="M14 15v3l-6 3v-3zM22 9v7l-6 3v-7z" fill="#1c3da0"/></svg>ncgovfin</a><div class="find" data-find="get"></div></div></div>
+<section class="pickhead"><h1>Download the data</h1><p>Tick the places you want, then the years and numbers. Your ticks stay put while you filter, so you can build up a list without starting over.</p></section>
+<section class="maker"><div class="who2">
+<h2>Places</h2>
+<div class="acts" id="quick"><button class="line" data-g="all">All 653</button><button class="line" data-g="c">All 100 counties</button><button class="line" data-g="t">All 553 towns</button><button class="line" data-g="none">Clear</button></div>
+<div class="pick" id="show" role="group" aria-label="Which places to list"><button data-k="all" aria-pressed="true">Everything</button><button data-k="c" aria-pressed="false">Counties</button><button data-k="t" aria-pressed="false">Towns</button><button data-k="on" aria-pressed="false" id="onsay">Ticked (0)</button></div>
+<div class="slim"><input id="only" type="text" placeholder="Filter the list by name" aria-label="Filter the list by name" autocomplete="off" spellcheck="false"><label><input type="checkbox" id="shown"><span id="shownsay"></span></label></div>
+<div class="ticks" id="places" data-lenis-prevent tabindex="0" role="group" aria-label="Places"></div>
+<details class="more"><summary>Paste a list of names instead</summary><textarea id="names2" rows="5" aria-label="Names, one per line or separated by commas" placeholder="Boone&#10;Wake County&#10;Rocky Mount"></textarea><div class="acts"><button class="line" id="paste">Tick these</button></div><p class="small" id="pasted" role="status"></p></details>
+</div><div class="what2">
+<h2>Years</h2><div class="span"><label>From <select id="from"></select></label><label>to <select id="to"></select></label></div>
+<h2>Numbers</h2><div class="parts" id="parts"></div>
+<div class="take"><p id="sum" class="num" role="status"></p><div class="acts"><button class="line go save" data-file="pick" data-take hidden>Download (.csv)</button><button class="line" data-file="pick" data-copy data-take>Copy as text</button></div><p class="small" id="nodl">If the download button is missing, copy the text instead.</p></div>
+<div class="apart"><h3>The state’s list, in its own file</h3><p class="small">Which places were on each Unit Assistance List. It’s kept apart from the finances on purpose: being on the list doesn’t by itself mean a place is in financial distress.</p><div class="acts"><button class="line save" data-file="list" hidden>Download list history (.csv)</button><button class="line" data-file="list" data-copy>Copy as text</button></div></div>
+</div></section>
+<section class="last" style="padding-block:44px"><p>ncgovfin is an independent student project by Vivaan Mandha. It isn’t a state website, and the state hasn’t checked or approved it. Found a mistake? <a href="https://github.com/vsm-777/ncgovfin/issues" style="color:inherit">Report it on GitHub</a>. This is an early version (0.1). Please don’t cite it yet.</p></section>
+</main>
+<p id="msg" class="lbl" role="status"></p>
+
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/lenis.min.js"></script>
+<script src="data.js"></script><script src="relief.js"></script><script src="app.js"></script>
+</body></html>
