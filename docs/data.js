@@ -13,7 +13,7 @@ const M = [
   { t: 'Revenue', i: 2, f: usd, s: short, tab: full, d: 'General Fund revenue: money coming in for everyday services.' },
   { t: 'Spending', i: 3, f: usd, s: short, tab: full, d: 'General Fund spending on everyday services.' },
   { t: 'Cash', i: 6, f: usd, s: short, tab: full, d: 'Cash and investments at June 30. Some of it may already be set aside.' },
-  { t: 'Debt', i: 7, f: usd, s: short, tab: full, d: 'Total debt in the state’s viewer. For 2018, 2023 and 2024 the viewer leaves many places blank instead of showing zero.' },
+  { t: 'Debt', i: 7, f: usd, s: short, tab: full, d: 'The debt listed in the state’s viewer: bonds backed by taxes, bonds paid from fees, leases and installment purchases. For 2018, 2023 and 2024 the viewer leaves many places blank instead of showing zero.' },
   { t: 'Tax rate', i: 8, f: cents, s: cents, c: v => (Math.round(v * 1000 + 1e-6) / 10).toFixed(1) + '¢', tab: cents, peer: 1, d: 'Property tax per $100 of assessed value.' },
   { t: 'Tax collected', i: 9, f: pct, s: pct, tab: pct, peer: 1, d: 'Share of the property tax that was collected.' },
   { t: 'Population', i: 1, f: int, s: int, c: tiny, tab: int, d: 'Population as listed by the state.' }];

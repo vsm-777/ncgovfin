@@ -238,8 +238,7 @@ document.addEventListener('click', async e => {
   if (!dl) return; try { await dl.save({ filename, data }); $('msg').textContent = 'Saved ' + filename; flash(b, 'Saved'); } catch { flash(b, 'The file wasn’t saved'); }
 });
 const canSave = d => { if (!d) return; dl = d; document.querySelectorAll('.save').forEach(b => b.hidden = false); $('nodl').hidden = true; };
-if (window.claude?.use) window.claude.use('downloads').then(canSave).catch(() => {});
-else canSave({ save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' })); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); } });
+canSave({ save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' })); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); } });
 
 // ---------- start
 let SHAPES, wait;
